@@ -57,18 +57,6 @@ services:
     volumes:
       - es-data:/usr/share/elasticsearch/data
 
-  kibana:
-    image: docker.elastic.co/kibana/kibana:7.16.3
-    restart: always
-    ports:
-      - ${KIBANA_HOST_PORT:-8002}:5601
-    environment:
-      - ELASTICSEARCH_URL:http://elasticsearch:9200
-      - xpack.security.enabled=false
-      - telemetry.enabled=false
-    depends_on:
-      - elasticsearch
-
   monitoring:
     image: *utils-image
     restart: always
